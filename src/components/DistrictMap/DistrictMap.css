@@ -1,0 +1,132 @@
+.district-map-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.map-header {
+  text-align: center;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.map-header h2 {
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.map-header p {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.color-legend {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #5a6c7d;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.legend-color.green { background-color: #27ae60; }
+.legend-color.orange { background-color: #f39c12; }
+.legend-color.red { background-color: #e74c3c; }
+
+.map-wrapper {
+  width: 808px;
+  height: 550px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.district-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.block-image-container {
+  position: absolute;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-origin: center;
+}
+
+@keyframes scaleOutward {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.block-image-container.scaling-outward {
+  animation: scaleOutward 0.6s ease-in-out infinite;
+  z-index: 50;
+}
+
+.block-image-container:hover {
+  transform: scale(1.05);
+  filter: brightness(1.12);
+  z-index: 100;
+  animation: none;
+}
+
+.block-image-container.scaling-outward:hover {
+  transform: scale(1.15);
+  animation: none;
+}
+
+@media (max-width: 808px) {
+  .district-map-container {
+    justify-content: flex-start;
+    padding: 10px;
+  }
+  .map-wrapper { margin: 0; }
+  .map-header h2 { font-size: 20px; }
+  .map-header p { font-size: 13px; }
+}
+
+@media (max-width: 768px) {
+  .color-legend { gap: 15px; }
+  .legend-item { font-size: 11px; }
+  .legend-color { width: 14px; height: 14px; }
+}
+
+@media (max-width: 480px) {
+  .color-legend {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .block-image-container div { font-size: 2rem; }
+}
+
+@media (max-width: 350px) {
+  .block-image-container div { font-size: 1.6rem; }
+}
